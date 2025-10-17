@@ -2,15 +2,17 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApi_NguyenXuanKin.Data;
+using WebApi_NguyenXuanKin.Helpers;
 
 namespace WebApi_NguyenXuanKin.Controllers
 {
     [Route("api/[controller]")]
-    [ApiController]
+    [ApiController]  
     public class BooksController : ControllerBase
     {
         private readonly BookStoreContext _context;
@@ -22,6 +24,7 @@ namespace WebApi_NguyenXuanKin.Controllers
 
         // GET: api/Books
         [HttpGet]
+        [Authorize(Roles = AppRole.Customer)]
         public async Task<ActionResult<IEnumerable<Book>>> GetBooks()
         {
             return await _context.Books!.ToListAsync();
@@ -29,6 +32,7 @@ namespace WebApi_NguyenXuanKin.Controllers
 
         // GET: api/Books/5
         [HttpGet("{id}")]
+        [Authorize(Roles = AppRole.Admin)]
         public async Task<ActionResult<Book>> GetBook(int id)
         {
             var book = await _context.Books!.FindAsync(id);

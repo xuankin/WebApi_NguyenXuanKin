@@ -27,7 +27,7 @@ namespace WebApi_NguyenXuanKin.Controllers
                 }
                 else
                 {
-                    return BadRequest(result.Errors);
+                    return StatusCode(500);
                 }
             }
             catch (Exception ex)
