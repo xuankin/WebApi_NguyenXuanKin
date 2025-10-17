@@ -1,0 +1,6 @@
+@WebApi_NguyenXuanKin_HostAddress = http://localhost:5151
+
+GET {{WebApi_NguyenXuanKin_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
