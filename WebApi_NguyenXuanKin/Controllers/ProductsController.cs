@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using WebApi_NguyenXuanKin.Repositories;
 
@@ -28,7 +29,7 @@ namespace WebApi_NguyenXuanKin.Controllers
 
            
         }
-        [HttpGet("id")]
+        [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
         {
             try
@@ -42,13 +43,14 @@ namespace WebApi_NguyenXuanKin.Controllers
             }
             
         }
+        [Authorize]
         [HttpPost]
         public async Task<IActionResult> AddBook(Models.BookModel book)
         {
             try
             {
                 var bookId = await repo.AddBookAsync(book);
-                return Ok(bookId);
+                return CreatedAtAction(nameof(GetById), new { controller = "Products",id= bookId  }, bookId);
             }
             catch (Exception ex)
             {
@@ -56,7 +58,8 @@ namespace WebApi_NguyenXuanKin.Controllers
             }
 
         }
-        [HttpPut("id")]
+        [Authorize]
+        [HttpPut("{id}")]
         public async Task<IActionResult> UpdateBook(int id, Models.BookModel book)
         {
             try
@@ -69,7 +72,8 @@ namespace WebApi_NguyenXuanKin.Controllers
                 return BadRequest(ex.Message);
             }
         }
-        [HttpDelete("id")]
+        [Authorize]
+        [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteBook(int id)
         {
             try
